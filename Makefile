@@ -2,7 +2,7 @@ ifndef MODULE_NAME
 MODULE_NAME = ./src/examples/sample.py
 endif
 
-.PHONY: help up down submit-script-master-example submit-script-client-example
+.PHONY: help
 help:
 	@echo "Available commands:"
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | \
@@ -37,10 +37,10 @@ start-master-session: ## Start Spark master session
 	@echo "Starting Spark master session..."
 	docker exec -it spark-master /bin/bash
 
-.PHONY: spark-submit-master-example
+.PHONY: spark-submit-master
 spark-submit-master: ## Submit example script to Spark master, MODULE_NAME module to be executed
 	@echo "Submitting example script to Spark master..."
-	docker-compose exec spark-master /opt/spark/bin/spark-submit \
+	docker compose exec spark-master /opt/spark/bin/spark-submit \
 									--master spark://spark-master:7077 \
 									--py-files ./dist/retail_analytics-0.1.0-py3.10.egg \
 									--archives ./dist/venv.tar.gz#venv \
@@ -48,9 +48,9 @@ spark-submit-master: ## Submit example script to Spark master, MODULE_NAME modul
 									${MODULE_NAME}
 
 .PHONY: spark-run-client-example
-spark-run-client-example: ## Submit example script to Spark client
+spark-run-client-example: ## Submit script to Spark client, MODULE_NAME module to be executed
 	@echo "Submitting example script to Spark client..."
-	docker exec spark-client python3 ./examples/sample.py
+	docker exec spark-client python3 ${MODULE_NAME}
 
 .PHONY: sql-shell
 sql-shell: ## Start an SQL shell in master container
