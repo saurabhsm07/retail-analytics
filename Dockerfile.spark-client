@@ -15,16 +15,17 @@ RUN ln -s "$(dirname "$(dirname "$(readlink -f "$(which java)")")")" /opt/java-h
 ENV JAVA_HOME=/opt/java-home
 ENV PATH="${JAVA_HOME}/bin:${PATH}"
 
-# Install pipenv
-RUN pip install pipenv
+# Install uv
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
 
 WORKDIR /app
 
 
-COPY Pipfile Pipfile.lock ./
+COPY pyproject.toml uv.lock ./
 
-
-RUN pipenv install --dev --system --deploy
+# Install locked dependencies (dev group included by default) into the system Python
+ENV UV_PROJECT_ENVIRONMENT=/usr/local
+RUN uv sync --frozen --no-install-project
 
 # Copy your job files (if needed)
 # COPY . .
