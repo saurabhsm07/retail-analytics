@@ -13,12 +13,11 @@ Single source of truth for AI coding agents in this repo. Keep it short; put fil
 
 ## Conventions
 - Never hardcode credentials or secrets; `.env` is local only and must not be committed.
+- Python 3.10 and `uv` manage dependencies (`pyproject.toml`, `uv.lock`); do not use pip, pipenv or poetry. Add packages with `uv add` (`--group dev` for dev tools).
 - Keep constants in `src/config/constants.py`.
 - Make the smallest change that solves the task; do not refactor unrelated code.
 
 ## Known issues (do not copy these patterns; fix only when asked)
-- `pyproject.toml` requires Python ^3.12, but the Makefile submits a `py3.10` egg.
 - `pytest.ini` points `spark_home` at a stale Spark 2.4.4 path.
-- Both Pipfile and poetry are present; `.vscode/settings.json` selects pipenv.
 - Makefile `.PHONY` names do not match some targets, and `spark-run-client-example` uses a path that differs from `MODULE_NAME`.
 - README and Makefile mix `docker-compose` and `docker compose`.
