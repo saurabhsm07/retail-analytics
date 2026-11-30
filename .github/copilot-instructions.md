@@ -18,4 +18,4 @@ Single source of truth for AI coding agents in this repo. Keep it short; put fil
 - Make the smallest change that solves the task; do not refactor unrelated code.
 
 ## Known issues (do not copy these patterns; fix only when asked)
-- `pytest.ini` points `spark_home` at a stale Spark 2.4.4 path.
+- None currently tracked. Legacy modules may still fail; see `task_list.md`.
