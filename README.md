@@ -10,7 +10,7 @@
   
 ### Initial Setup:  
 
-- Run command `docker-compose up --build -d` or any of its variant approaches to build and start the spark cluster and other services.
+- Run command `docker compose up --build -d` or any of its variant approaches to build and start the spark cluster and other services.
 
 - utilize `MakeFile` commands for examples.
 

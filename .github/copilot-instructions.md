@@ -19,5 +19,3 @@ Single source of truth for AI coding agents in this repo. Keep it short; put fil
 
 ## Known issues (do not copy these patterns; fix only when asked)
 - `pytest.ini` points `spark_home` at a stale Spark 2.4.4 path.
-- Makefile `.PHONY` names do not match some targets, and `spark-run-client-example` uses a path that differs from `MODULE_NAME`.
-- README and Makefile mix `docker-compose` and `docker compose`.
