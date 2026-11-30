@@ -1,29 +1,38 @@
 [build-system]
-requires = ["poetry-core>=2.0.0,<3.0.0"]
-build-backend = "poetry.core.masonry.api"
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
 
-[tool.poetry]
+[project]
 name = "retail-analytics"
 version = "0.1.0"
 description = "spark based analytics apps with random test code"
-authors = ["Saurabh Mahambrey <mahambrey.saurabh07@gmail.com>"]
 readme = "README.md"
-packages = [
-    {include = "src"}
+requires-python = ">=3.10,<3.11"
+authors = [{ name = "Saurabh Mahambrey", email = "mahambrey.saurabh07@gmail.com" }]
+dependencies = [
+    "pyspark==3.5.6",
+    "boto3",
+    "requests",
 ]
 
-[tool.poetry.dependencies]
-python = "^3.12"
-pyspark = "3.5.6"
-boto3 = "*"
+[dependency-groups]
+dev = [
+    "ipython",
+    "flake8",
+    "pytest",
+    "pandas",
+    "fastparquet",
+    "faker",
+]
+build = [
+    "build",
+    "setuptools",
+    "venv-pack",
+    "pex",
+]
 
-[tool.poetry.group.dev.dependencies]
-ipython = "*"
-flake8 = "*"
-pytest = "*"
-pandas = "*"
-fastparquet = "*"
-faker = "*"
+[tool.setuptools.packages.find]
+where = ["src"]
 
-[tool.poetry.group.build.dependencies]
-build = "*"
+[tool.uv]
+default-groups = ["dev"]
